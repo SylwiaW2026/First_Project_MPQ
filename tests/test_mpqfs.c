@@ -408,7 +408,7 @@ static void TestOpenNonexistent(void)
 	TEST_BEGIN("open_nonexistent");
 
 	mpqfs_archive_t *archive;
-	mpqfs_error_code rc = mpqfs_open("/data/data/com.termux/files/usr/tmp/this_file_does_not_exist_mpqfs_test.mpq", &archive);
+	mpqfs_error_code rc = mpqfs_open("this_file_does_not_exist_mpqfs_test.mpq", &archive);
 	ASSERT_NULL(archive);
 	ASSERT_TRUE(rc == MPQFS_ERR_IO);
 	ASSERT_NOT_NULL(mpqfs_error_message(rc));
@@ -543,7 +543,7 @@ static void TestSyntheticMpq(void)
 	mpq_encrypt_block(blockTable, (size_t)blockTableCount * 4, btKey);
 
 	/* --- Write to a temporary file --- */
-	const char *tmpPath = "/data/data/com.termux/files/usr/tmp/mpqfs_test_synthetic.mpq";
+	const char *tmpPath = "mpqfs_test_synthetic.mpq";
 	FILE *fp = fopen(tmpPath, "wb");
 	ASSERT_NOT_NULL(fp);
 	size_t written = fwrite(mpqBuf, 1, archiveSize, fp);
@@ -676,7 +676,7 @@ static void TestStreamSeek(void)
 	uint32_t btKey = mpq_hash_string("(block table)", MPQ_HASH_FILE_KEY);
 	mpq_encrypt_block(blockTable, (size_t)blockTableCount * 4, btKey);
 
-	const char *tmpPath = "/data/data/com.termux/files/usr/tmp/mpqfs_test_seek.mpq";
+	const char *tmpPath = "mpqfs_test_seek.mpq";
 	FILE *fp = fopen(tmpPath, "wb");
 	ASSERT_NOT_NULL(fp);
 	fwrite(mpqBuf, 1, archiveSize, fp);
@@ -805,7 +805,7 @@ static void TestWriterRoundtrip(void)
 {
 	TEST_BEGIN("writer_roundtrip");
 
-	const char *tmpPath = "/data/data/com.termux/files/usr/tmp/mpqfs_test_writer_roundtrip.mpq";
+	const char *tmpPath = "mpqfs_test_writer_roundtrip.mpq";
 	const char *filename = "hero";
 	const char *fileData = "ABCDEFGHIJKLMNOP";
 	size_t fileDataLen = 16;
@@ -858,7 +858,7 @@ static void TestWriterMultipleFiles(void)
 {
 	TEST_BEGIN("writer_multiple_files");
 
-	const char *tmpPath = "/data/data/com.termux/files/usr/tmp/mpqfs_test_writer_multi.mpq";
+	const char *tmpPath = "mpqfs_test_writer_multi.mpq";
 
 	const char *names[] = { "hero", "game", "levels\\l1data\\town.dun" };
 	const char *datas[] = { "HeroData1234", "GameState!!", "DungeonMapBinary" };
@@ -922,7 +922,7 @@ static void TestWriterEmptyArchive(void)
 {
 	TEST_BEGIN("writer_empty_archive");
 
-	const char *tmpPath = "/data/data/com.termux/files/usr/tmp/mpqfs_test_writer_empty.mpq";
+	const char *tmpPath = "mpqfs_test_writer_empty.mpq";
 
 	/* Create archive with zero files. */
 	mpqfs_writer_t *writer;
@@ -960,7 +960,7 @@ static void TestWriterEmptyFile(void)
 {
 	TEST_BEGIN("writer_empty_file");
 
-	const char *tmpPath = "/data/data/com.termux/files/usr/tmp/mpqfs_test_writer_emptyfile.mpq";
+	const char *tmpPath = "mpqfs_test_writer_emptyfile.mpq";
 
 	mpqfs_writer_t *writer;
 	ASSERT_TRUE(mpqfs_writer_create(tmpPath, 4, &writer) == MPQFS_OK);
@@ -1012,7 +1012,7 @@ static void TestWriterDiscard(void)
 {
 	TEST_BEGIN("writer_discard");
 
-	const char *tmpPath = "/data/data/com.termux/files/usr/tmp/mpqfs_test_writer_discard.mpq";
+	const char *tmpPath = "mpqfs_test_writer_discard.mpq";
 
 	mpqfs_writer_t *writer;
 	ASSERT_TRUE(mpqfs_writer_create(tmpPath, 8, &writer) == MPQFS_OK);
@@ -1066,7 +1066,7 @@ static void TestWriterReadInto(void)
 {
 	TEST_BEGIN("writer_read_into");
 
-	const char *tmpPath = "/data/data/com.termux/files/usr/tmp/mpqfs_test_writer_readinto.mpq";
+	const char *tmpPath = "mpqfs_test_writer_readinto.mpq";
 	const char *filename = "game";
 	const char *fileData = "SaveGamePayload_12345678";
 	size_t fileDataLen = 24;
@@ -1110,7 +1110,7 @@ static void TestWriterFp(void)
 {
 	TEST_BEGIN("writer_fp");
 
-	const char *tmpPath = "/data/data/com.termux/files/usr/tmp/mpqfs_test_writer_fp.mpq";
+	const char *tmpPath = "mpqfs_test_writer_fp.mpq";
 	const char *filename = "testfile";
 	const char *fileData = "FP_DATA";
 	size_t fileDataLen = 7;
@@ -1162,7 +1162,7 @@ static void TestWriterHashTableSizing(void)
 {
 	TEST_BEGIN("writer_hash_table_sizing");
 
-	const char *tmpPath = "/data/data/com.termux/files/usr/tmp/mpqfs_test_writer_htsize.mpq";
+	const char *tmpPath = "mpqfs_test_writer_htsize.mpq";
 
 	/* Request hash table size of 5 — should be rounded up to 8. */
 	mpqfs_writer_t *writer;
@@ -1221,7 +1221,7 @@ static void TestWriterCompression(void)
 {
 	TEST_BEGIN("writer_compression");
 
-	const char *tmpPath = "/data/data/com.termux/files/usr/tmp/mpqfs_test_writer_compress.sv";
+	const char *tmpPath = "mpqfs_test_writer_compress.sv";
 
 	/* Build compressible data: repeating pattern. */
 	uint8_t compressible[8192];
@@ -1406,7 +1406,7 @@ static void TestWriterSaveFileLayout(void)
 {
 	TEST_BEGIN("writer_save_file_layout");
 
-	const char *tmpPath = "/data/data/com.termux/files/usr/tmp/mpqfs_test_writer_savefile.sv";
+	const char *tmpPath = "mpqfs_test_writer_savefile.sv";
 
 	/* Use 2048 entries like DevilutionX does for Diablo 1 saves. */
 	uint32_t hashTableSize = 2048;
@@ -2003,7 +2003,7 @@ static void TestFindHashBasic(void)
 	TEST_BEGIN("find_hash_basic");
 
 	/* Create a small archive with two files via the writer. */
-	const char *tmpPath = "/data/data/com.termux/files/usr/tmp/mpqfs_test_find_hash.mpq";
+	const char *tmpPath = "mpqfs_test_find_hash.mpq";
 	const char *fn1 = "alpha";
 	const char *fn2 = "beta";
 	const char *data1 = "AAAA";
@@ -2045,7 +2045,7 @@ static void TestHasFileHash(void)
 {
 	TEST_BEGIN("has_file_hash");
 
-	const char *tmpPath = "/data/data/com.termux/files/usr/tmp/mpqfs_test_has_file_hash.mpq";
+	const char *tmpPath = "mpqfs_test_has_file_hash.mpq";
 	const char *fn = "hero";
 	const char *data = "ABCDEFGHIJKLMNOP";
 
@@ -2153,7 +2153,7 @@ static void TestFindHashSynthetic(void)
 	uint32_t btKey = mpq_hash_string("(block table)", MPQ_HASH_FILE_KEY);
 	mpq_encrypt_block(blockTable, (size_t)blockTableCount * 4, btKey);
 
-	const char *tmpPath = "/data/data/com.termux/files/usr/tmp/mpqfs_test_find_hash_synth.mpq";
+	const char *tmpPath = "mpqfs_test_find_hash_synth.mpq";
 	FILE *fp = fopen(tmpPath, "wb");
 	ASSERT_NOT_NULL(fp);
 	fwrite(mpqBuf, 1, archiveSize, fp);
@@ -2192,7 +2192,7 @@ static void TestHashMultiFile(void)
 
 	/* Create archive with several files and verify each hash is distinct
 	 * and round-trips correctly with mpqfs_has_file_hash. */
-	const char *tmpPath = "/data/data/com.termux/files/usr/tmp/mpqfs_test_hash_multi.mpq";
+	const char *tmpPath = "mpqfs_test_hash_multi.mpq";
 	const char *names[] = { "alpha", "beta", "gamma", "delta" };
 	const char *datas[] = { "AAA", "BBBB", "CCCCC", "DDDDDD" };
 	size_t sizes[] = { 3, 4, 5, 6 };
@@ -2234,7 +2234,7 @@ static void TestStreamApi(void)
 {
 	TEST_BEGIN("stream_api");
 
-	const char *tmpPath = "/data/data/com.termux/files/usr/tmp/mpqfs_test_stream_api.mpq";
+	const char *tmpPath = "mpqfs_test_stream_api.mpq";
 	const char *filename = "levels\\l1data\\test.bin";
 	/* Build a test payload larger than one sector to exercise multi-sector streaming. */
 	uint8_t fileData[8192];
