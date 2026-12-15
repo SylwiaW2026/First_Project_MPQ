@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">MPQ Inspector</string>
+    <string name="open_archive">Wybierz archiwum MPQ</string>
+    <string name="filter_hint">Filtruj pliki</string>
+    <string name="select_archive_status">Wybierz archiwum, aby wyświetlić jego zawartość.</string>
+    <string name="copying_archive">Kopiowanie archiwum do pamięci aplikacji…</string>
+    <string name="archive_opened">Archiwum otwarte. Liczba plików: %1$d</string>
+    <string name="archive_open_failed">Nie można otworzyć archiwum: %1$s</string>
+    <string name="reading_file">Odczytywanie pliku…</string>
+    <string name="file_metadata">Plik: %1$s\nRozmiar: %2$d B</string>
+    <string name="preview_too_large">Podgląd tekstowy jest ograniczony do 256 KiB.</string>
+    <string name="binary_file">Plik binarny — zawartość nie jest wyświetlana jako tekst.</string>
+    <string name="file_read_failed">Nie można odczytać pliku.</string>
+</resources>

@@ -27,6 +27,6 @@ find_library(
 
 target_link_libraries(
     mpqtool
-    StormLib
+    StormLib::storm
     ${log-lib}
 )
